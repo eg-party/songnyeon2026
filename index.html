@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 송년의 밤</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--grn:#0f4a33;--grn2:#08311f;--red:#c3172f;--gold:#e8b33a;--bg:light-dark(#fbf7f0,#0c1712);--card:light-dark(#ffffff,#14241c);--ink:light-dark(#1d2a22,#f3f1ea);--mut:light-dark(#5f6f66,#a9bab0);--line:light-dark(#e6e0d3,#26392f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Pretendard Variable",Pretendard,"Noto Sans KR",system-ui,sans-serif;letter-spacing:-.01em;overflow-x:clip}
+h1,h2,.num{font-family:inherit;font-weight:800;letter-spacing:-.04em}
+button,input{font:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:radial-gradient(120% 100% at 30% 0%,#e3243f 0%,#c3172f 40%,#7d0a19 100%);color:#fff;padding:26px 0 104px;position:relative;overflow:hidden;min-height:380px}
+.hero .wrap{position:relative;z-index:3}
+.hero .txt{max-width:60%}
+.kicker{font-size:15px;font-weight:700;color:#ffe08a;margin:0}
+.hero h1{font-size:clamp(46px,13vw,66px);line-height:1.05;margin:10px 0 14px;word-break:keep-all;text-shadow:0 3px 0 rgba(90,0,15,.35)}.hero h1 small{display:block;font-size:clamp(17px,4.6vw,24px);line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-bottom:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:15px;margin:0;padding:0;list-style:none}
+.meta li{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.tree{position:absolute;right:max(0px,calc(50% - 380px));bottom:48px;top:4px;width:min(56%,300px);z-index:2}.tree canvas{position:absolute;inset:0;width:100%;height:100%}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.snow{position:absolute;inset:0;z-index:1;pointer-events:none}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(20px,360px,0)}}
+.ground{position:absolute;left:0;bottom:0;width:100%;height:60px;z-index:1}
+</style>
+<header class="hero">
+<div class="snow" id="snow"></div>
+<div class="tree" id="tree" aria-hidden="true"><canvas id="tcv"></canvas></div>
+<svg class="ground" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 400 60">
+<path d="M0 36 Q70 18 150 32 T300 28 T400 30 V60 H0Z" fill="#fbf7f0"/>
+<path d="M0 6 Q50 34 100 6 Q150 34 200 6 Q250 34 300 6 Q350 34 400 6" fill="none" stroke="#1f6e43" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+<g fill="#ffd24a"><circle cx="50" cy="22" r="4"/><circle cx="150" cy="22" r="4"/><circle cx="250" cy="22" r="4"/><circle cx="350" cy="22" r="4"/></g>
+</svg>
+<div class="wrap"><div class="txt">
+<p class="kicker">Merry Christmas<br>&amp; Happy New Year</p>
+<h1><small>2026 일반보험업무본부</small>송년의 밤</h1>
+<ul class="meta"><li>2026.12.17 (목)</li><li>루뽀</li></ul>
+</div></div>
+</header>
+<style>
+.btns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:-50px;position:relative;z-index:3}
+.big{text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px 8px 14px;border:2px solid transparent;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 26px rgba(8,40,25,.2);cursor:pointer;min-height:112px;transition:transform .15s,border-color .15s}
+.big:active{transform:scale(.97)}
+.big[aria-current=true]{border-color:var(--gold)}
+.big b{word-break:keep-all;font-weight:700;letter-spacing:-.04em;font-size:clamp(14px,4.2vw,20px);line-height:1.1;text-align:center}
+.big svg{width:40px;height:40px}
+@media(max-width:480px){.big{padding:12px 4px 10px;min-height:96px;gap:6px;border-radius:16px}.big svg{width:34px;height:34px}}
+</style>
+<div class="wrap">
+<nav class="btns" aria-label="메뉴">
+<button class="big" id="go-seats" data-v="seats"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#0f4a33"/><circle cx="21" cy="21" r="7" fill="#e8b33a"/><g fill="#fff"><circle cx="21" cy="9" r="3"/><circle cx="33" cy="21" r="3"/><circle cx="21" cy="33" r="3"/><circle cx="9" cy="21" r="3"/></g></svg><b>좌석표</b></button>
+<button class="big" id="go-prog" data-v="prog"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#c3172f"/><g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M15 14h13M15 21h13M15 28h9"/></g><g fill="#e8b33a"><circle cx="11" cy="14" r="2"/><circle cx="11" cy="21" r="2"/><circle cx="11" cy="28" r="2"/></g></svg><b>식순</b></button>
+  <a class="big" id="go-quiz" href="https://docs.google.com/forms/d/e/1FAIpQLSc-Gf7btpJNA-pujUtNI4xTp4JQ9i12rBAnPlVxbbPOt6969Q/viewform" target="_blank" rel="noopener"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#1f6e43"/><path d="M21 10c-5 0-8 4-8 9v5l-3 4h22l-3-4v-5c0-5-3-9-8-9z" fill="#e8b33a"/><circle cx="21" cy="31" r="3" fill="#e8b33a"/><path d="M21 8v3" stroke="#e8b33a" stroke-width="2.5" stroke-linecap="round"/></svg><b>골든벨</b></a>
+<button class="big" id="go-lucky" data-v="lucky"><svg viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="#e8b33a"/><rect x="11" y="18" width="20" height="14" rx="2" fill="#c3172f"/><rect x="9" y="14" width="24" height="6" rx="2" fill="#e23a4f"/><rect x="19" y="14" width="4" height="18" fill="#fff"/><path d="M21 14c-3-6-9-4-6 0M21 14c3-6 9-4 6 0" fill="none" stroke="#fff" stroke-width="2.2"/></svg><b>행운의 숫자</b></button>
+</nav>
+</div>
+<style>
+.view{display:none;padding-top:24px;padding-bottom:56px}.view.on{display:block}#v-seats{max-width:960px}
+.view h2{font-size:32px;line-height:1.05;margin:0 0 6px}
+.lead{margin:0 0 18px;color:var(--mut)}
+.sample{font-size:13px;color:var(--mut);margin:14px 2px 0}
+.field{display:flex;gap:8px}
+.field input{flex:1;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:17px}
+.field input:focus{border-color:var(--grn);outline:none}
+.notice{display:flex;gap:14px;align-items:center;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:18px}
+.notice svg{flex:none;width:64px;height:64px}
+.notice b{display:block;font-size:17px}
+.notice span{color:var(--mut);font-size:15px}
+.welcome{margin-top:12px;color:var(--mut);font-size:15px}
+</style>
+<section class="view wrap" id="v-seats" aria-labelledby="h-seats">
+<h2 id="h-seats">좌석표</h2>
+<p class="lead">이름을 검색해서 내 테이블과 자리 번호를 확인해 주세요.</p>
+<div id="seat-wrap"></div>
+</section>
+<style>
+.prog{list-style:none;margin:0;padding:0;position:relative}
+.prog::before{content:"";position:absolute;left:68px;top:10px;bottom:10px;width:2px;background:repeating-linear-gradient(var(--red) 0 8px,var(--grn) 8px 16px)}
+.prog li{display:grid;grid-template-columns:56px 24px 1fr;align-items:start;gap:0;padding:10px 0}
+.prog time{font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.prog .dot{width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--card);box-shadow:0 0 0 2px var(--gold);margin:6px 0 0 5px;position:relative}
+.prog li:nth-child(even) .dot{background:var(--red);box-shadow:0 0 0 2px var(--red)}
+.prog b{display:block;font-size:17px}
+.prog span{color:var(--mut);font-size:15px}
+.prog li.hl b{color:var(--red)}
+</style>
+<section class="view wrap" id="v-prog" aria-labelledby="h-prog">
+<h2 id="h-prog">식순</h2>
+<p class="lead">오늘 저녁은 이렇게 진행돼요.</p>
+<ol class="prog" id="prog"></ol>
+</section>
+<style>
+.go{height:52px;padding:0 20px;border:0;border-radius:14px;background:var(--red);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap}
+.msg{min-height:24px;margin:10px 2px;color:var(--red);font-size:15px}
+.ticket{display:none;position:relative;margin-top:6px;border-radius:22px;background:linear-gradient(160deg,#fff4d6,#f6cf6a 55%,#e3a72a);color:#3a2300;padding:26px 22px 22px;box-shadow:0 16px 40px rgba(120,70,0,.28);overflow:hidden}
+.ticket.on{display:block;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+.t-top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:15px;border-bottom:2px dashed rgba(58,35,0,.35);padding-bottom:18px}
+.num{font-size:clamp(96px,30vw,150px);line-height:1;margin:14px 0 4px;font-variant-numeric:tabular-nums}
+.t-who{font-size:17px;font-weight:700;margin:0}
+.again{margin-top:10px;background:none;border:0;color:var(--mut);text-decoration:underline;cursor:pointer;min-height:44px}
+</style>
+<section class="view wrap" id="v-lucky" aria-labelledby="h-lucky">
+<h2 id="h-lucky">행운의 숫자</h2>
+<p class="lead">럭키드로우 때 쓰는 나만의 번호예요.</p>
+<div id="lucky-wait" class="notice">
+<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="26" width="44" height="32" rx="4" fill="#c3172f"/><rect x="6" y="18" width="52" height="12" rx="3" fill="#e23a4f"/><rect x="29" y="18" width="6" height="40" fill="#e8b33a"/><path d="M32 18c-5-11-17-8-11 0M32 18c5-11 17-8 11 0" fill="none" stroke="#e8b33a" stroke-width="3.5"/></svg>
+<div><b>번호는 곧 공개돼요</b><span>참석 인원이 최종 확정되면 이곳에서 이름으로 내 번호를 확인할 수 있어요.</span></div>
+</div>
+<div id="lucky-open" hidden>
+<form id="f-lucky" class="field" autocomplete="off">
+<input id="q-name" list="names" placeholder="이름 입력" aria-label="이름" enterkeyhint="go">
+<button class="go" type="submit">번호 받기</button>
+</form>
+<datalist id="names"></datalist>
+<div class="msg" id="m-lucky" role="status"></div>
+<div class="ticket" id="ticket" aria-live="polite">
+<div class="t-top"><span>2026 송년의 밤</span><span>LUCKY DRAW</span></div>
+<div class="num" id="t-num">00</div>
+<p class="t-who" id="t-who"></p>
+</div>
+<button class="again" id="t-again" hidden>다른 이름으로 확인하기</button>
+</div>
+<style>
+.gifts{margin-top:28px}
+.gifts h3{font-size:20px;font-weight:800;letter-spacing:-.03em;margin:0 0 10px}
+.gl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.gl li{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.gl .rk{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:15px;color:#3a2300;box-shadow:inset -3px -4px 8px rgba(0,0,0,.18),inset 3px 3px 6px rgba(255,255,255,.6)}
+.gl b{font-size:17px;letter-spacing:-.02em}
+.gl li:first-child{border:2px solid var(--gold)}
+.gl .cnt{margin-left:auto;color:var(--mut);font-size:14px;white-space:nowrap}
+</style>
+<div class="gifts"><h3>럭키드로우 선물</h3><ul class="gl" id="gifts"></ul></div>
+</section>
+<script>
+{
+const R=[["이재용","일반보험업무본부","상무"],["이준원","일반UW지원파트","부장"],["김선태","일반UW지원파트","수석"],["박정민","일반UW지원파트","수석"],["이은정","일반UW지원파트","수석"],["정유진","일반UW지원파트","과장"],["정하린","일반UW지원파트","선임"],["손민아","일반UW지원파트","전임(4급)"],["권용철","일반UW지원파트","수석"],["박천우","일반UW지원파트","차장"],["홍상혁","재물UW파트","부장"],["최지애","재물UW파트","차장"],["한상민","재물UW파트","차장"],["김가영","재물UW파트","과장"],["최영기","재물UW파트","과장"],["김태윤","재물UW파트","과장"],["박지영","재물UW파트","과장"],["권구현","재물UW파트","과장"],["우지혜","재물UW파트","과장대리"],["최해리","재물UW파트","선임"],["고은정","재물UW파트","과장"],["박준호","특종UW파트","부장"],["엄윤정","특종UW파트","수석"],["조성진","특종UW파트","과장"],["김푸름","특종UW파트","과장"],["박세준","특종UW파트","과장"],["김희윤","특종UW파트","과장대리"],["신유미","특종UW파트","과장대리"],["김동훈","특종UW파트","과장대리"],["장동진","특종UW파트","과장대리"],["박상혁","특종UW파트","선임"],["김은하","특종UW파트","전임(4급)"],["이혜지","특종UW파트","선임"],["이희룡","해상업무파트","부장"],["이석부","해상업무파트","수석"],["허준혁","해상업무파트","차장"],["김대용","해상업무파트","과장"],["이명환","해상업무파트","과장"],["최지원","해상업무파트","과장대리"],["고승우","해상업무파트","과장대리"],["전정숙","해상업무파트","선임"],["이현기","해상업무파트","선임"],["박채원","해상업무파트","선임"],["김용권","해상업무파트","선임"],["황유현","해상업무파트","전임(4급)"],["김태민","해상업무파트","전임(4급)"],["이주환","일반손해사정부","부장"],["정우석","손사지원팀","수석"],["조윤민","손사지원팀","과장"],["정지희","손사지원팀","과장"],["송은주","손사지원팀","선임"],["김다정","손사지원팀","전임(5급)"],["안종범","재물손사팀","수석"],["최해인","재물손사팀","수석"],["이찬우","재물손사팀","수석"],["이성호","재물손사팀","과장대리"],["김민중","재물손사팀","전임(4급)"],["안선민","책임손사팀","수석"],["황인득","책임손사팀","차장"],["양재훈","책임손사팀","과장대리"],["강태훈","특종손사팀","수석"],["서성원","특종손사팀","차장"],["정세현","특종손사팀","과장"],["김하늘","특종손사팀","과장"],["오병진","특종손사팀","과장대리"],["윤부현","특종손사팀","선임"]];          // [이름, 소속, 직위] — 참석 확정 인원
+const NUM={"이재용":23,"이준원":16,"김선태":13,"박정민":43,"이은정":47,"정유진":55,"정하린":10,"손민아":41,"권용철":12,"박천우":64,"홍상혁":46,"최지애":66,"한상민":39,"김가영":54,"최영기":24,"김태윤":18,"박지영":7,"권구현":8,"우지혜":38,"최해리":2,"고은정":62,"박준호":45,"엄윤정":65,"조성진":30,"김푸름":28,"박세준":63,"김희윤":21,"신유미":40,"김동훈":52,"장동진":59,"박상혁":35,"김은하":27,"이혜지":60,"이희룡":32,"이석부":3,"허준혁":36,"김대용":49,"이명환":25,"최지원":44,"고승우":42,"전정숙":9,"이현기":5,"박채원":56,"김용권":50,"황유현":31,"김태민":34,"이주환":53,"정우석":19,"조윤민":14,"정지희":58,"송은주":37,"김다정":33,"안종범":11,"최해인":4,"이찬우":51,"이성호":26,"김민중":57,"안선민":61,"황인득":6,"양재훈":22,"강태훈":1,"서성원":48,"정세현":17,"김하늘":15,"오병진":29,"윤부현":20};           // {이름: 번호} — 비어 있으면 번호 미공개
+const SEATS={"A":[[[1,"장동진","과장대리"],[2,"최지애","차장"],[3,"최지원","과장대리"],[4,"서성원","차장"]],[[5,"박준호","부장"],[6,"손민아","전임(4급)"],[7,"김대용","과장"],[8,"양재훈","과장대리"]]],"B":[[[1,"송은주","선임"],[2,"황인득","차장"],[3,"허준혁","차장"],[4,"홍상혁","부장"]],[[5,"정유진","과장"],[6,"조성진","과장"]]],"C":[[[1,"김태윤","과장"],[2,"이명환","과장"],[3,"엄윤정","수석"],[4,"이찬우","수석"]],[[5,"김은하","전임(4급)"],[6,"정지희","과장"]]],"D":[[[1,"고은정","과장"],[2,"이재용","상무"],[3,"이성호","과장대리"],[4,"신유미","과장대리"]],[[5,"박상혁","선임"],[6,"정우석","수석"],[7,"김가영","과장"],[8,"김용권","선임"]],[[9,"안선민","수석"],[10,"박세준","과장"]]],"E":[[[1,"권용철","수석"],[2,"박지영","과장"],[3,"강태훈","수석"],[4,"이현기","선임"]],[[5,"이준원","부장"],[6,"조윤민","과장"],[7,"이혜지","선임"],[8,"김태민","전임(4급)"]],[[9,"최해인","수석"],[10,"김푸름","과장"]]],"F":[[[1,"안종범","수석"],[2,"김동훈","과장대리"],[3,"황유현","전임(4급)"],[4,"최해리","선임"]],[[5,"한상민","차장"],[6,"김선태","수석"],[7,"김하늘","과장"],[8,"이희룡","부장"]],[[9,"박천우","차장"],[10,"정하린","선임"]]],"G":[[[1,"정세현","과장"],[2,"전정숙","선임"]],[[3,"박정민","수석"],[4,"권구현","과장"],[5,"이주환","부장"],[6,"김희윤","과장대리"]],[[7,"오병진","과장대리"],[8,"김민중","전임(4급)"],[9,"박채원","선임"],[10,"우지혜","과장대리"]]],"H":[[[1,"최영기","과장"],[2,"이은정","수석"],[3,"김다정","전임(5급)"],[4,"이석부","수석"]],[[5,"윤부현","선임"],[6,"고승우","과장대리"]]]};       // {테이블: [[ [좌석번호, 이름, 직위], ... ], ...]} — 자리배치 버전 3
+const PROG=[["17:40","입장 및 착석","좌석표에서 내 자리를 확인해 주세요"],["18:00","본부장님 개회사",""],["18:10","송별 & 송년 인사","떠나는 분께 감사를, 함께한 한 해에 인사를"],["18:20","도전! 일반보험 골든벨",""],["19:00","만찬",""],["20:30","럭키드로우","행운의 숫자를 준비해 주세요"],["21:00","폐회 및 단체사진","1층 로비"]];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const KEY='party2026-me2';
+const GIFTS=[["1등","에어팟 프로3","#f2c14e",1],["2등","로지텍 버티컬 마우스","#dfe4ea",2],["3등","풀리오 미니맥스 마사지건","#e2a36b",3],["4등","오쏘몰 이뮨 7일","#f6b3bf",4],["5등","스타벅스 상품권","#a8dcbc",5]];
+// 3D 트리 (캔버스 원근 투영)
+{const box=$('#tree'),cv=$('#tcv'),c=cv.getContext('2d');
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const P=[];// {y,r,a,type,...}
+const tiers=[[0,.30,.47],[.17,.43,.40],[.32,.56,.33],[.46,.70,.26],[.60,.84,.19],[.74,.97,.12]];// [bottom, top, radius]
+const radAt=y=>{let m=0;for(const [b,t,r] of tiers)if(y>=b&&y<=t)m=Math.max(m,r*(t-y)/(t-b));return m};
+for(const [b,t,r] of tiers){const n=Math.round(520*r);for(let i=0;i<n;i++){const y=b+Math.pow(Math.random(),.8)*(t-b),rr=r*(t-y)/(t-b)*rnd(.55,1.04);P.push({k:0,y:y-rr*.08,r:rr,a:rnd(0,6.283),s:rnd(.7,1.2)})}
+const m=Math.round(r*26);for(let i=0;i<m;i++){const a=i/m*6.283+rnd(-.1,.1);P.push({k:1,y:b+.015+rnd(0,.03),r:r*.92,a,c:i%4,s:rnd(.8,1.15)})}}
+for(let i=0;i<260;i++){const t=i/260,y=.06+t*.86;P.push({k:2,y,r:radAt(y)*.98+.005,a:t*6.283*4.2,s:1})}
+for(let i=0;i<150;i++){const y=rnd(.04,.9);P.push({k:3,y,r:radAt(y)*rnd(.8,.98),a:rnd(0,6.283),c:i%3,ph:rnd(0,6.283)})}
+const greens=[];for(let i=0;i<10;i++){const t=i/9;greens.push(`rgb(${Math.round(8+t*70)},${Math.round(52+t*130)},${Math.round(30+t*70)})`)}
+const ORN=[['#ffe0e5','#e0213f','#6e0414'],['#fff6cf','#f2c14e','#8a5d08'],['#ffffff','#dfe6ee','#7d8a99'],['#dcefff','#3e8ee8','#153a7d']];
+const LT=['#fff3b0','#ffd36b','#ffb0bd'];
+let W=0,H=0,D=1,spr=[];
+function sprites(R){spr=ORN.map(([h,m,d])=>{const s=Math.ceil(R*2*D)+2,o=document.createElement('canvas');o.width=o.height=s;const g=o.getContext('2d'),q=s/2,rr=R*D;const gr=g.createRadialGradient(q-rr*.35,q-rr*.4,rr*.05,q,q,rr);gr.addColorStop(0,h);gr.addColorStop(.35,m);gr.addColorStop(1,d);g.fillStyle=gr;g.beginPath();g.arc(q,q,rr,0,7);g.fill();return o})}
+function size(){const b=box.getBoundingClientRect();D=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*D;cv.height=H*D;sprites(Math.max(3,H*.022))}
+const ro=new ResizeObserver(size);ro.observe(box);size();
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const L=[-.55,.5,.67];{const n=Math.hypot(...L);L[0]/=n;L[1]/=n;L[2]/=n}
+let rot=0,t0=performance.now();
+function frame(now){
+const t=(now-t0)/1000;if(!reduce)rot=t*.25;
+c.setTransform(D,0,0,D,0,0);c.clearRect(0,0,W,H);
+const S=H*.84,cx=W/2,by=H*.93,dist=2.6;
+const items=[];
+for(const p of P){const a=p.a+rot,x=Math.cos(a)*p.r,z=Math.sin(a)*p.r,k=dist/(dist-z);items.push([z,p,cx+x*S*k,by-(p.y)*S*k+(z*S*.06),k,a])}
+items.sort((u,v)=>u[0]-v[0]);
+// 줄기
+c.fillStyle='#4a240f';c.fillRect(cx-W*.035,by-S*.05,W*.07,S*.06);
+c.lineCap='round';
+for(const [z,p,X,Y,k,a] of items){
+if(p.k===0){const nx=Math.cos(a),nz=Math.sin(a);const lum=Math.max(0,nx*L[0]+.45*L[1]+nz*L[2]);const sh=Math.min(9,Math.max(0,Math.round((lum*.8+(z+.5)*.35)*9)));
+c.strokeStyle=greens[sh];c.lineWidth=S*.018*k*p.s;const len=S*.045*k*p.s;c.beginPath();c.moveTo(X-nx*len*.3,Y-len*.25);c.lineTo(X+nx*len*.5,Y+len*.25);c.stroke();
+c.lineWidth*=.6;c.beginPath();c.moveTo(X,Y);c.lineTo(X+nx*len*.2-len*.25,Y+len*.35);c.stroke()}
+else if(p.k===1){const o=spr[p.c],s=o.width/D*k*p.s;c.drawImage(o,X-s/2,Y-s/2,s,s);if(z<-.05){c.fillStyle='rgba(10,30,18,.35)';c.beginPath();c.arc(X,Y,s/2,0,7);c.fill()}}
+else if(p.k===2){const g=z>0?'#ffd96a':'#b88a1c';c.fillStyle=g;c.beginPath();c.arc(X,Y,S*.0065*k,0,7);c.fill()}
+else{const tw=.45+.55*Math.abs(Math.sin(t*2.2+p.ph));if(z<-.1)continue;const r=S*.009*k;c.globalCompositeOperation='lighter';const gr=c.createRadialGradient(X,Y,0,X,Y,r*2.6);gr.addColorStop(0,LT[p.c]);gr.addColorStop(1,'rgba(255,200,120,0)');c.globalAlpha=tw*.65;c.fillStyle=gr;c.beginPath();c.arc(X,Y,r*2.6,0,7);c.fill();c.globalAlpha=1;c.globalCompositeOperation='source-over'}
+}
+// 별
+const sx=cx,sy=by-1.0*S-S*.02,R=S*.06*(1+.04*Math.sin(t*3));
+const gl=c.createRadialGradient(sx,sy,0,sx,sy,R*3.2);gl.addColorStop(0,'rgba(255,240,170,.9)');gl.addColorStop(1,'rgba(255,210,80,0)');c.fillStyle=gl;c.beginPath();c.arc(sx,sy,R*3.2,0,7);c.fill();
+const sq=Math.abs(Math.cos(rot*1.5))*.6+.4;c.beginPath();for(let i=0;i<10;i++){const ang=-Math.PI/2+i*Math.PI/5,rr=i%2?R*.45:R;c.lineTo(sx+Math.cos(ang)*rr*sq,sy+Math.sin(ang)*rr)}c.closePath();
+const sg=c.createLinearGradient(sx-R,sy-R,sx+R,sy+R);sg.addColorStop(0,'#fff6c8');sg.addColorStop(.5,'#ffc93a');sg.addColorStop(1,'#c98a00');c.fillStyle=sg;c.fill();
+if(!reduce)requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+}
+// 눈
+{const sn=$('#snow');let h='';for(let i=0;i<34;i++){const s=2+Math.random()*5;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${s.toFixed(1)}px;height:${s.toFixed(1)}px;animation-duration:${(6+Math.random()*8).toFixed(1)}s;animation-delay:-${(Math.random()*14).toFixed(1)}s;opacity:${(.4+Math.random()*.5).toFixed(2)}"></i>`}sn.innerHTML=h}
+// 화면 전환
+const VIEWS=['seats','prog','lucky'];
+function show(v){for(const x of VIEWS){$('#v-'+x).classList.toggle('on',x===v);$('#go-'+x).setAttribute('aria-current',x===v)}}
+function route(){const h=location.hash.slice(1);show(VIEWS.includes(h)?h:null)}
+for(const b of document.querySelectorAll('button.big'))b.addEventListener('click',()=>{location.hash=b.dataset.v;route();setTimeout(()=>$('#v-'+b.dataset.v).scrollIntoView({behavior:'smooth',block:'start'}),30)});
+addEventListener('hashchange',route);
+// 선물
+$('#gifts').innerHTML=GIFTS.map(g=>`<li><span class="rk" style="background:${g[2]}">${esc(g[0])}</span><b>${esc(g[1])}</b><small class="cnt">${g[3]}명</small></li>`).join('');
+// 식순
+$('#prog').innerHTML=PROG.map(p=>`<li class="${p[1].includes('럭키')?'hl':''}"><time>${esc(p[0])}</time><i class="dot"></i><div><b>${esc(p[1])}</b>${p[2]?`<span>${esc(p[2])}</span>`:''}</div></li>`).join('');
+const info=Object.fromEntries(R.map(r=>[r[0],r]));
+// 좌석표 (자리배치 버전 3)
+const LAYOUT={A:{col:2,row:2},B:{col:2,row:3},C:{col:1,row:3},D:{col:4,row:2},E:{col:4,row:3},F:{col:5,row:2},G:{col:5,row:3},H:{col:"4/6",row:4,hz:true}};
+if(!Object.keys(SEATS).length){
+document.querySelector('#v-seats .lead').hidden=true;
+$('#seat-wrap').innerHTML=`<div class="notice"><div><b>좌석 배치를 준비하고 있어요</b><span>배치가 확정되면 이곳에서 이름으로 내 자리를 찾을 수 있어요.</span></div></div>`;
+}else{
+$('#seat-wrap').innerHTML=`<style>
+.sfind{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}
+.sfind input{flex:1 1 220px;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font-size:17px}
+.sfind input:focus{border-color:var(--grn);outline:none}
+.smsg{min-height:26px;font-size:16px;margin:0 0 12px}.smsg strong{color:var(--red)}
+.planbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;overflow-x:auto}
+.plan{display:grid;grid-template-columns:150px 168px 22px 168px 168px;gap:16px 18px;width:max-content;margin:0 auto}
+.front{grid-column:3/6;grid-row:1;display:flex;gap:10px;align-items:center}
+.front span{background:#f6e3b4;border:1px solid var(--gold);color:#3a2300;font-size:12px;font-weight:700;padding:4px 12px;border-radius:4px;white-space:nowrap}
+.front .stg{flex:1;height:32px;background:var(--red);color:#fff;border-radius:6px;display:grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.1em}
+.pillar{grid-column:3;grid-row:2/4;background:repeating-linear-gradient(45deg,var(--line) 0 3px,transparent 3px 7px);border:1px solid var(--line);border-radius:4px}
+.bar{grid-column:1;grid-row:2;border:1px dashed var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--mut);align-self:start}
+.tb{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tn{font-size:19px;font-weight:800;color:var(--grn);line-height:1;margin-bottom:4px}
+:root[data-theme=dark] .tn{color:#7fd3a3}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tn{color:#7fd3a3}}
+.tn small{font-size:12px;font-weight:500;color:var(--mut);margin-left:5px}
+.blk{display:grid;grid-template-columns:1fr 14px 1fr;gap:4px;width:100%}
+.brd{background:#e7d3a8;border:1px solid var(--gold);border-radius:3px}
+.sd{display:flex;flex-direction:column;gap:4px}
+.st{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 5px;font-size:12px;line-height:1.25;min-height:36px;transition:opacity .2s,transform .2s}
+.st b{display:block;font-size:13px}.st span{color:var(--mut);font-size:11px}
+.st em{position:absolute;top:2px;right:4px;font-style:normal;font-size:10px;color:var(--mut)}
+.st.empty{border-style:dashed;color:var(--mut);display:grid;place-items:center}
+.dim .st:not(.hit){opacity:.25}
+.st.hit{outline:3px solid var(--gold);background:#fff3cf;color:#3a2300;transform:scale(1.08);z-index:2}.st.hit span,.st.hit em{color:#6b4a00}
+.shint{font-size:13px;color:var(--mut);margin:8px 2px 0}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:22px}
+.tc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.tc h3{margin:0 0 6px;font-size:16px;font-weight:800}
+.tc ol{margin:0;padding:0;list-style:none;font-size:14px}
+.tc li{display:flex;gap:6px;padding:2px 4px;border-radius:6px}.tc li i{font-style:normal;color:var(--mut);width:1.4em;text-align:right;flex:none}
+.tc li.hit{background:var(--gold);color:#3a2300}.tc li.hit i{color:#6b4a00}
+</style>
+<div class="sfind"><input id="q-seat" type="search" placeholder="이름을 입력하면 자리를 찾아드려요" aria-label="좌석 검색" autocomplete="off"></div>
+<p class="smsg" id="s-msg" aria-live="polite"></p>
+<div class="planbox" id="planbox"><div class="plan" id="plan"><div class="front"><span>빔</span><div class="stg">무대 · 스크린</div><span>진행</span></div><div class="pillar" aria-hidden="true"></div></div></div>
+<p class="shint">자리 오른쪽 위 숫자는 테이블 안 좌석 번호예요. 휴대폰에서는 배치도를 옆으로 밀어서 보세요.</p>
+<div class="tcards" id="tcards"></div>`;
+const seat=(t,s)=>!s[1]?`<div class="st empty">여유석</div>`:`<div class="st" data-n="${esc(s[1])}" data-t="${t}" data-s="${s[0]}"><em>${s[0]}</em><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div>`;
+let h='';
+for(const t of Object.keys(LAYOUT)){const L=LAYOUT[t],B=SEATS[t];if(!B)continue;let body;
+if(L.hz){const tops=[],bots=[];for(const b of B){const k=Math.ceil(b.length/2);tops.push(b.slice(0,k));bots.push(b.slice(k))}
+const cols=B.reduce((a,b)=>a+Math.ceil(b.length/2),0);const row=arr=>`<div style="display:grid;grid-template-columns:repeat(${cols},1fr);gap:4px">${arr.flat().map(s=>seat(t,s)).join('')}</div>`;
+body=`<div style="width:100%">${row(tops)}<div style="display:flex;gap:6px;margin:4px 0">${B.map(b=>`<div class="brd" style="flex:${Math.ceil(b.length/2)};height:14px"></div>`).join('')}</div>${row(bots)}</div>`}
+else body=B.map(b=>{const k=Math.ceil(b.length/2);return `<div class="blk"><div class="sd">${b.slice(0,k).map(s=>seat(t,s)).join('')}</div><div class="brd"></div><div class="sd">${b.slice(k).map(s=>seat(t,s)).join('')}</div></div>`}).join('');
+const n=B.flat().filter(s=>s[1]).length;
+h+=`<div class="tb" style="grid-column:${L.col};grid-row:${L.row}"><div class="tn">${t}<small>${n}명</small></div>${body}</div>`}
+$('#plan').insertAdjacentHTML('beforeend',h);
+$('#tcards').innerHTML=Object.keys(SEATS).sort().map(t=>`<div class="tc"><h3>${t} 테이블</h3><ol>${SEATS[t].flat().filter(s=>s[1]).map(s=>`<li data-n="${esc(s[1])}"><i>${s[0]}</i>${esc(s[1])}</li>`).join('')}</ol></div>`).join('');
+const plan=$('#plan');
+const find=(v,scroll)=>{
+document.querySelectorAll('#seat-wrap .hit').forEach(e=>e.classList.remove('hit'));
+plan.classList.toggle('dim',!!v);
+if(!v){$('#s-msg').textContent='';return}
+const hits=[...plan.querySelectorAll('.st[data-n]')].filter(e=>e.dataset.n.includes(v));
+hits.forEach(e=>e.classList.add('hit'));
+document.querySelectorAll('#tcards li').forEach(li=>{if(li.dataset.n.includes(v))li.classList.add('hit')});
+if(!hits.length){$('#s-msg').textContent='찾는 이름이 없어요. 이름을 다시 확인해 주세요.';return}
+$('#s-msg').innerHTML=hits.slice(0,3).map(e=>`${esc(e.dataset.n)}님 자리는 <strong>${e.dataset.t} 테이블 ${e.dataset.s}번</strong>`).join(' · ');
+if(hits.length===1&&scroll){const bx=$('#planbox'),r=hits[0].getBoundingClientRect(),br=bx.getBoundingClientRect();bx.scrollBy({left:r.left-br.left-br.width/2+r.width/2,behavior:'smooth'})}
+};
+$('#q-seat').addEventListener('input',e=>find(e.target.value.replace(/\s+/g,''),true));
+let me=null;try{me=localStorage.getItem(KEY)}catch(e){}
+if(me&&info[me]){$('#q-seat').value=me;find(me,false)}
+}
+// 행운의 숫자
+if(Object.keys(NUM).length){
+$('#lucky-wait').hidden=true;$('#lucky-open').hidden=false;
+$('#names').innerHTML=R.filter(r=>NUM[r[0]]).map(r=>`<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('');
+const reveal=(name,anim)=>{
+try{localStorage.setItem(KEY,name)}catch(e){}
+$('#f-lucky').hidden=true;$('#m-lucky').textContent='';$('#t-again').hidden=false;
+$('#t-who').textContent=`${name} ${info[name]?.[2]||''} · ${info[name]?.[1]||''}`;
+const t=$('#ticket');t.classList.remove('on');void t.offsetWidth;t.classList.add('on');
+const el=$('#t-num'),n=NUM[name],max=Math.max(...Object.values(NUM));
+if(!anim||matchMedia('(prefers-reduced-motion:reduce)').matches){el.textContent=pad(n);return}
+let k=0;const tick=()=>{k++;if(k>=24){el.textContent=pad(n);return}el.textContent=pad(1+Math.floor(Math.random()*max));setTimeout(tick,30+k*k*.4)};tick();
+};
+$('#f-lucky').addEventListener('submit',e=>{e.preventDefault();const q=$('#q-name').value.replace(/\s+/g,'');
+if(!q){$('#m-lucky').textContent='이름을 입력해 주세요.';return}
+if(!NUM[q]){$('#m-lucky').textContent='명단에서 찾지 못했어요. 이름을 다시 확인하거나 진행자에게 문의해 주세요.';return}
+reveal(q,true)});
+$('#t-again').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#ticket').classList.remove('on');$('#t-again').hidden=true;$('#f-lucky').hidden=false;$('#q-name').value='';$('#q-name').focus()});
+let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+if(saved&&NUM[saved])reveal(saved,false);
+}
+route();
+}
+</script>
+</body>
+</html>
