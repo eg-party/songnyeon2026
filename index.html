@@ -285,7 +285,7 @@ $('#s-msg').innerHTML=hits.slice(0,3).map(e=>`${esc(e.dataset.n)}님 자리는 <
 if(hits.length===1&&scroll){const bx=$('#planbox'),r=hits[0].getBoundingClientRect(),br=bx.getBoundingClientRect();bx.scrollBy({left:r.left-br.left-br.width/2+r.width/2,behavior:'smooth'})}
 };
 $('#q-seat').addEventListener('input',e=>find(e.target.value.replace(/\s+/g,''),true));
-let me=null;try{me=localStorage.getItem(KEY)}catch(e){}
+let me=null;try{localStorage.removeItem(KEY)}catch(e){}
 if(me&&info[me]){$('#q-seat').value=me;find(me,false)}
 }
 // 행운의 숫자
@@ -293,7 +293,7 @@ if(Object.keys(NUM).length){
 $('#lucky-wait').hidden=true;$('#lucky-open').hidden=false;
 $('#names').innerHTML=R.filter(r=>NUM[r[0]]).map(r=>`<option value="${esc(r[0])}">${esc(r[1])}</option>`).join('');
 const reveal=(name,anim)=>{
-try{localStorage.setItem(KEY,name)}catch(e){}
+
 $('#f-lucky').hidden=true;$('#m-lucky').textContent='';$('#t-again').hidden=false;
 $('#t-who').textContent=`${name} ${info[name]?.[2]||''} · ${info[name]?.[1]||''}`;
 const t=$('#ticket');t.classList.remove('on');void t.offsetWidth;t.classList.add('on');
@@ -306,7 +306,7 @@ if(!q){$('#m-lucky').textContent='이름을 입력해 주세요.';return}
 if(!NUM[q]){$('#m-lucky').textContent='명단에서 찾지 못했어요. 이름을 다시 확인하거나 진행자에게 문의해 주세요.';return}
 reveal(q,true)});
 $('#t-again').addEventListener('click',()=>{try{localStorage.removeItem(KEY)}catch(e){}$('#ticket').classList.remove('on');$('#t-again').hidden=true;$('#f-lucky').hidden=false;$('#q-name').value='';$('#q-name').focus()});
-let saved=null;try{saved=localStorage.getItem(KEY)}catch(e){}
+let saved=null;
 if(saved&&NUM[saved])reveal(saved,false);
 }
 route();
